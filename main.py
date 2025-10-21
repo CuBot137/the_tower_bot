@@ -13,7 +13,7 @@ health = Health(health_region)
 
 while True:
     val = retry.check_game_state()
-    print(f"val = {val}")
+    print(f"Retry = {val}")
     if val is True:
         retry.retry_action()
     # time.sleep(random.randint(5,15))

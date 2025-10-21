@@ -4,10 +4,26 @@ import numpy as np
 import time
 import random
 
+# target_colour = (186, 238, 148)
+# retry_region = (737,733,16,3)
 
-target_colour = (36, 120, 57)
-retry_region = (887, 641, 108, 8)
-defence_section_region = (857,983,167,36)
+# img = pyautogui.screenshot("retry.png",region=retry_region)
+# pixels = np.array(img)
+
+# # Compute average color across all pixels
+# avg_color = tuple(map(int, pixels.mean(axis=(0, 1))))
+# print(f"Average colour: {avg_color}")
+
+# # Compare current color to the target
+# if avg_color != target_colour:
+#     print(f"Game in progress: {avg_color}")
+# else:
+#     print(f"Retry screen: {avg_color}")
+
+
+target_colour = (186, 238, 148)
+retry_region = (737,733,16,3)
+defence_section_region = (815,984,113,34)
 # x, y, w, h = defence_section_region
 
 class Retry():
@@ -45,11 +61,10 @@ class Retry():
         time.sleep(5)
 
     def select_defence_section(self):
-        defence_section_region = (857,983,167,36)
         x, y, w, h = defence_section_region
         pyautogui.click(x+(w/2), y+(h/2))
 
     def select_retry(self):
-        retry_region = (715,740,204,51)
+        # retry_region = (737,733,16,3)
         x,y,w,h= retry_region
         pyautogui.click(x+(w/2), y+(h/2))
